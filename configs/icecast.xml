@@ -1,0 +1,71 @@
+<icecast>
+    <location>Earth</location>
+    <admin>icemaster@localhost</admin>
+
+    <limits>
+        <clients>10</clients>
+        <sources>2</sources>
+        <threadpool>5</threadpool>
+        <queue-size>10240</queue-size> <!-- drastically reduced from 524288 -->
+        <client-timeout>30</client-timeout>
+        <header-timeout>15</header-timeout>
+        <source-timeout>10</source-timeout>
+        <burst-on-connect>0</burst-on-connect> <!-- Disabled burst for realtime feel -->
+        <burst-size>0</burst-size> <!-- Disabled burst -->
+    </limits>
+
+    <authentication>
+        <!-- Sources log in with the source-password -->
+        <source-password>hackme</source-password>
+        <!-- Relays log in with the relay-password -->
+        <relay-password>hackme</relay-password>
+
+        <!-- Admin logs in with the admin-password or admin-user -->
+        <admin-user>admin</admin-user>
+        <admin-password>hackme</admin-password>
+    </authentication>
+
+    <hostname>localhost</hostname>
+
+    <listen-socket>
+        <port>8000</port>
+    </listen-socket>
+
+    <mount>
+        <mount-name>/turntable.mp3</mount-name>
+        <password>hackme</password>
+        <max-listeners>10</max-listeners>
+        <dump-file>/tmp/dump-turntable.mp3</dump-file>
+        <burst-size>65536</burst-size>
+        <fallback-mount>/silence.mp3</fallback-mount>
+        <fallback-override>1</fallback-override>
+        <fallback-when-full>1</fallback-when-full>
+        <intro>/path/to/intro.mp3</intro>
+        <hidden>1</hidden>
+        <public>0</public>
+        <authentication type="htpasswd">
+                <option name="filename" value="myauth"/>
+                <option name="allow_duplicate_users" value="0"/>
+        </authentication>
+        <on-connect>/home/icecast/bin/stream-start</on-connect>
+        <on-disconnect>/home/icecast/bin/stream-stop</on-disconnect>
+    </mount>
+
+    <fileserve>1</fileserve>
+
+    <paths>
+        <basedir>/usr/share/icecast2</basedir>
+        <logdir>/var/log/icecast2</logdir>
+        <webroot>/usr/share/icecast2/web</webroot>
+        <adminroot>/usr/share/icecast2/admin</adminroot>
+        <pidfile>/usr/share/icecast2/icecast.xml</pidfile>
+        <alias source="/" destination="/status.xsl"/>
+    </paths>
+
+    <logging>
+        <accesslog>access.log</accesslog>
+        <errorlog>error.log</errorlog>
+        <loglevel>3</loglevel> <!-- 4 Debug, 3 Info, 2 Warn, 1 Error -->
+        <logsize>10000</logsize> <!-- Max size of a logfile -->
+    </logging>
+</icecast>
